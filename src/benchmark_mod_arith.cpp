@@ -260,7 +260,7 @@ ChainCall make_montgomery_direct_chain(Coeff mod, Coeff n_strike, Coeff r2,
 
 int main(int argc, char** argv) {
 
-    std::string tag = "mod_arith_server_2808"; // kennzeichen fürn dateinamen
+    std::string tag = "mod_arith_test_jannik"; // kennzeichen fürn dateinamen
     if (argc > 1) tag = argv[1];
 
     // mod von dilithium, am realistischsten
@@ -279,21 +279,21 @@ int main(int argc, char** argv) {
 
     // für schnelle testläufe (laufzeit ca. 1 min):
     // ReSharper disable once CppTooWideScope
-    //constexpr int warmup_calls          = 5;           // (anpassen)
+    constexpr int warmup_calls          = 5;           // (anpassen)
     // ReSharper disable once CppTooWideScope
-    //constexpr double target_batch_ns    = 2.0e8;       // 0.2 s pro batch (anpassen)
-    //constexpr int batch_repetitions     = 10;          // (anpassen)
+    constexpr double target_batch_ns    = 2.0e8;       // 0.2 s pro batch (anpassen)
+    constexpr int batch_repetitions     = 10;          // (anpassen)
+    //ReSharper disable once CppTooWideScope
+    constexpr int max_calls_per_batch   = 10'000'000;  // (anpassen)
     // ReSharper disable once CppTooWideScope
-    //constexpr int max_calls_per_batch   = 10'000'000;  // (anpassen)
-    // ReSharper disable once CppTooWideScope
-    //constexpr double max_single_call_ns = 5.0e9;       // 5 sekunden (anpassen)
+    constexpr double max_single_call_ns = 5.0e9;       // 5 sekunden (anpassen)
 
     // für den richtigen lauf auf dem server (anpassen):
-    constexpr int warmup_calls          = 5;
-    constexpr double target_batch_ns    = 8.0e9;      // 8 s pro batch
-    constexpr int batch_repetitions     = 40;
-    constexpr int max_calls_per_batch   = 10'000'000;
-    constexpr double max_single_call_ns = 120.0e9;     // 120 sekunden
+    //constexpr int warmup_calls          = 5;
+    //constexpr double target_batch_ns    = 8.0e9;      // 8 s pro batch
+    //constexpr int batch_repetitions     = 40;
+    //constexpr int max_calls_per_batch   = 10'000'000;
+    //constexpr double max_single_call_ns = 120.0e9;     // 120 sekunden
 
     // N-werte: fein aufgelöst im kleinen bereich, gröber im großen bereich
     const std::vector<int> Ns = {

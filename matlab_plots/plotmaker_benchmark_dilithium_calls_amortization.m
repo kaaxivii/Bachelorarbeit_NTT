@@ -20,7 +20,7 @@ clear; clc; close all;
 n_dilithium = 256;  % dilithium parametergröße, fest
 
 % pfad ggf anpassen:
-datei = '/MATLAB Drive/BA_Server_Kommunikation/benchmark_overview_all_server_2808.csv';
+datei = '/MATLAB Drive/BA_Server_Kommunikation/benchmark_overview_all_test_jannik.csv';
 
 T = readtable(datei, 'TreatAsMissing', 'NA');
 T = T(T.n == n_dilithium, :);   % aus dem n-sweep nur die zeile pro methode bei n=256 rausfiltern

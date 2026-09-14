@@ -542,7 +542,7 @@ struct NTTMethod {
 int main(int argc, char** argv) {
 
     // tag kommt optional als kommandozeilenargument, sonst default
-    std::string tag = "overview_all_server_2808";
+    std::string tag = "overview_all_test_jannik";
     if (argc > 1) tag = argv[1];
 
     // strukturelle grenzen (speicher, O(n^2) explosion), bleiben in beiden
@@ -554,24 +554,24 @@ int main(int argc, char** argv) {
     constexpr std::size_t min_pool_size = 4;
 
     // --- kurzer testlauf, ca 3-6 min, n bis 1024 ---
-    //constexpr int k_min = 4;
-    //constexpr int k_max = 10;
-    //constexpr double target_batch_ns = 2.0e8;      // 0.2 s ziel-batch-zeit
-    //constexpr double max_single_call_ns = 5.0e9;   // 5 s sicherheitsnetz (nur kalibrierung)
-    //constexpr int warmup_calls = 5;
-    //constexpr int batch_repetitions = 5;
-    //constexpr int setup_warmup_reps = 3;
-    //constexpr int setup_measure_reps = 10;
+    constexpr int k_min = 4;
+    constexpr int k_max = 10;
+    constexpr double target_batch_ns = 2.0e8;      // 0.2 s ziel-batch-zeit
+    constexpr double max_single_call_ns = 5.0e9;   // 5 s sicherheitsnetz (nur kalibrierung)
+    constexpr int warmup_calls = 5;
+    constexpr int batch_repetitions = 5;
+    constexpr int setup_warmup_reps = 3;
+    constexpr int setup_measure_reps = 10;
 
     // --- langer lauf auf dem server (zum wechseln: kommentare tauschen) ---
-    constexpr int k_min = 4;
-    constexpr int k_max = 20;                      // n bis 1'048'576
-    constexpr double target_batch_ns = 2.0e9;      // 2 s ziel-batch-zeit
-    constexpr double max_single_call_ns = 120.0e9; // 120 s sicherheitsnetz
-    constexpr int warmup_calls = 5;
-    constexpr int batch_repetitions = 100;
-    constexpr int setup_warmup_reps = 5;
-    constexpr int setup_measure_reps = 50;
+    //constexpr int k_min = 4;
+    //constexpr int k_max = 20;                      // n bis 1'048'576
+    //constexpr double target_batch_ns = 2.0e9;      // 2 s ziel-batch-zeit
+    //constexpr double max_single_call_ns = 120.0e9; // 120 s sicherheitsnetz
+    //constexpr int warmup_calls = 5;
+    //constexpr int batch_repetitions = 100;
+    //constexpr int setup_warmup_reps = 5;
+    //constexpr int setup_measure_reps = 50;
 
     // alle 9 varianten mit ihren funktionszeigern und flags
     const std::vector<NTTMethod> methods = {

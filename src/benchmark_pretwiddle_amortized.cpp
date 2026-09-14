@@ -379,7 +379,7 @@ ChainCall make_intt_warm_chain(std::size_t n, Coeff mod, Coeff psi, const std::v
 int main(int argc, char** argv) {
 
     // tag fürn dateinamen, per kommandozeile überschreibbar (praktisch fürn server-lauf)
-    std::string tag = "pretwiddle_amortized_server_2808";
+    std::string tag = "pretwiddle_amortized_test_jannik";
     if (argc > 1) tag = argv[1];
 
     // n und mod fest, wie bei dilithium (n=256)
@@ -387,23 +387,23 @@ int main(int argc, char** argv) {
     constexpr Coeff mod = 8380417;
 
     // für lauf auf server: (anpassen)
-    const std::vector<int> Ns = {1, 2, 3, 4, 5, 6, 7, 8, 10,
-        15, 20, 30, 50, 70, 100, 150, 200, 300, 500,
-        700, 1000, 1500, 2000, 3000, 5000, 7000, 10000,
-        20000, 35000, 50000, 75000, 100000, 1000000};
-    constexpr int warmup_calls = 5;
-    constexpr double target_batch_ns = 8.0e9;   // 8 sekunden pro batch
-    constexpr int batch_repetitions = 40;
+    //const std::vector<int> Ns = {1, 2, 3, 4, 5, 6, 7, 8, 10,
+    //    15, 20, 30, 50, 70, 100, 150, 200, 300, 500,
+    //    700, 1000, 1500, 2000, 3000, 5000, 7000, 10000,
+    //    20000, 35000, 50000, 75000, 100000, 1000000};
+    //constexpr int warmup_calls = 5;
+    //constexpr double target_batch_ns = 8.0e9;   // 8 sekunden pro batch
+    //constexpr int batch_repetitions = 40;
 
     // ReSharper disable once CppTooWideScope
     constexpr int max_calls_per_batch = 10'000'000;
     constexpr double max_single_call_ns = 120.0 * 1.0e9; // 120 sekunden (anpassen)
 
     // für testlauf kurz: (anpassen)
-    //const std::vector<int> Ns = {1, 2, 5, 10, 25, 50, 100, 250, 1000, 10000};
-    //constexpr int warmup_calls = 5;
-    //constexpr double target_batch_ns = 5.0e8;   // 0.5 s statt 8 s pro batch
-    //constexpr int batch_repetitions = 10;
+    const std::vector<int> Ns = {1, 2, 5, 10, 25, 50, 100, 250, 1000, 10000};
+    constexpr int warmup_calls = 5;
+    constexpr double target_batch_ns = 5.0e8;   // 0.5 s statt 8 s pro batch
+    constexpr int batch_repetitions = 10;
 
     const Coeff psi = getpsi(n, mod);
     const std::vector<Poly> pool = generate_pool(n, mod);

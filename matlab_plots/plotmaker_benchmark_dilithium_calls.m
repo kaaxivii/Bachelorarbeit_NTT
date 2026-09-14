@@ -16,7 +16,7 @@ clear; clc; close all;
 n_dilithium = 256;
 
 % pfad anpassen falls die csv woanders liegt
-datei = '/MATLAB Drive/BA_Server_Kommunikation/benchmark_overview_all_server_2808.csv';
+datei = '/MATLAB Drive/BA_Server_Kommunikation/benchmark_overview_all_test_jannik.csv';
 
 T = readtable(datei, 'TreatAsMissing', 'NA');
 T = T(T.n == n_dilithium, :);   % aus dem sweep nur die zeile bei n=256 pro methode
